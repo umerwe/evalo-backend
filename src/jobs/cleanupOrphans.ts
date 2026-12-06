@@ -2,6 +2,7 @@ import cron from "node-cron";
 import { PendingUpload } from "../models/PendingUpload";
 import { deleteFromS3 } from "../services/s3.service";
 
+// Runs every hour at minute 0
 cron.schedule("0 * * * *", async () => {
   try {
     const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
